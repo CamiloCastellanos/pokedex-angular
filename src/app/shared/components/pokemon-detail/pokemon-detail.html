@@ -35,29 +35,24 @@
   }
 
   <div
-    class="card w-full overflow-hidden rounded-2xl bg-base-100 shadow-sm @sm:rounded-3xl lg:min-h-[calc(100vh-8rem)]"
+    class="card w-full overflow-hidden rounded-3xl bg-white shadow-md border border-base-200 @sm:rounded-3xl lg:min-h-[calc(100vh-8rem)]"
     [class.max-w-lg]="isMobileDetailVisible"
   >
     <div class="card-body gap-0 p-0">
       @if (pokemon) {
-        <!-- Header -->
-        <div class="relative px-4 pb-4 pt-20 text-center @sm:px-6 @sm:pb-5 @sm:pt-24">
-          <img
-            [src]="getSpriteUrl()"
-            [alt]="pokemon.name"
-            class="absolute -top-2 left-1/2 h-32 w-32 -translate-x-1/2 object-contain drop-shadow-lg @sm:-top-4 @sm:h-40 @sm:w-40 @lg:h-44 @lg:w-44"
-          />
-
+        <!-- Header con imagen de fondo gradiente -->
+        <div class="relative pb-12 pt-6 text-center bg-gradient-to-b from-blue-50 to-white">
+          <!-- Género -->
           @if (hasFemaleSprite()) {
-            <div class="absolute right-3 top-3 flex gap-1.5 @sm:right-4 @sm:top-4 @sm:gap-2">
+            <div class="absolute right-4 top-4 flex gap-2">
               <span
-                class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-500 @sm:h-8 @sm:w-8 @sm:text-sm"
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-500"
                 aria-label="Macho"
               >
                 ♂
               </span>
               <span
-                class="flex h-7 w-7 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-pink-500 @sm:h-8 @sm:w-8 @sm:text-sm"
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-100 text-xs font-bold text-pink-500"
                 aria-label="Hembra"
               >
                 ♀
@@ -65,22 +60,33 @@
             </div>
           }
 
-          <p class="text-xs font-semibold tracking-wide text-base-content/40 @sm:text-sm">
+          <!-- Imagen del Pokémon -->
+          <img
+            [src]="getSpriteUrl()"
+            [alt]="pokemon.name"
+            class="mx-auto h-40 w-40 object-contain drop-shadow-lg"
+          />
+
+          <!-- Número -->
+          <p class="mt-4 text-xs font-semibold text-base-content/50">
             #{{ pokemon.id | number: '3.0-0' }}
           </p>
 
-          <h2 class="mt-1 text-2xl font-extrabold capitalize text-gray-800 @sm:text-3xl">
+          <!-- Nombre -->
+          <h2 class="mt-1 text-3xl font-extrabold capitalize text-gray-800">
             {{ formatName(pokemon.name) }}
           </h2>
 
-          <p class="mt-1 text-xs font-medium text-base-content/50 @sm:text-sm">
+          <!-- Tipo de Pokémon -->
+          <p class="mt-1 text-xs font-medium text-base-content/60">
             {{ getTypeLabel() }}
           </p>
 
-          <div class="mt-3 flex flex-wrap justify-center gap-2 @sm:mt-4">
+          <!-- Tipos (badges) -->
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
             @for (t of pokemon.types; track t.slot) {
               <span
-                class="rounded-xl px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-wide @sm:px-5 @sm:py-2 @sm:text-xs"
+                class="rounded-full px-4 py-1 text-xs font-extrabold uppercase tracking-wide text-white"
                 [ngClass]="getTypeClass(t.type.name)"
               >
                 {{ t.type.name }}
@@ -89,20 +95,28 @@
           </div>
         </div>
 
+        <!-- Pokédex Entry -->
+        <section class="border-t border-base-200 px-5 py-4">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-gray-700">
+            Pokédex Entry
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-base-content/70">
+            It swims as fast as a jet boat. The edges of its wings are sharp and can slice apart drifting ice.
+          </p>
+        </section>
+
         <!-- Abilities -->
-        <section class="border-t border-base-200 px-4 py-4 @sm:px-6 @sm:py-5">
-          <h3
-            class="text-[10px] font-extrabold uppercase tracking-widest text-gray-800 @sm:text-xs"
-          >
+        <section class="border-t border-base-200 px-5 py-4">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-gray-700">
             Abilities
           </h3>
 
-          <div class="mt-2 flex flex-wrap gap-2 @sm:mt-3">
+          <div class="mt-3 flex flex-wrap gap-2">
             @for (ability of pokemon.abilities; track ability.slot) {
               <span
-                class="inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold capitalize @sm:px-4 @sm:py-1.5 @sm:text-sm"
-                [class.border-gray-800]="!ability.is_hidden"
-                [class.text-gray-800]="!ability.is_hidden"
+                class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold capitalize"
+                [class.border-gray-400]="!ability.is_hidden"
+                [class.text-gray-700]="!ability.is_hidden"
                 [class.border-error]="ability.is_hidden"
                 [class.text-error]="ability.is_hidden"
               >
@@ -115,7 +129,7 @@
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
-                    class="h-3 w-3 @sm:h-3.5 @sm:w-3.5"
+                    class="h-3 w-3"
                     aria-label="Habilidad oculta"
                   >
                     <path
@@ -132,55 +146,44 @@
           </div>
         </section>
 
-        <!-- Physical info -->
-        <section class="border-t border-base-200 px-4 py-4 @sm:px-6 @sm:py-5">
-          <div
-            class="grid grid-cols-2 gap-2 @sm:gap-3 @md:grid-cols-4 @lg:grid-cols-2 @xl:grid-cols-4"
-          >
-            <div
-              class="rounded-xl bg-base-200/60 px-3 py-2.5 text-center @sm:rounded-2xl @sm:px-4 @sm:py-3"
-            >
-              <p
-                class="text-[9px] font-extrabold uppercase tracking-wider text-base-content/40 @sm:text-[10px]"
-              >
+        <!-- Physical info: Height, Weight, Weaknesses, Base Exp -->
+        <section class="border-t border-base-200 px-5 py-4">
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Height -->
+            <div class="rounded-2xl bg-base-50 border border-base-200 px-4 py-3 text-center">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-gray-600">
                 Height
               </p>
-              <p class="mt-0.5 text-lg font-extrabold text-gray-800 @sm:mt-1 @sm:text-xl">
+              <p class="mt-2 text-lg font-extrabold text-gray-800">
                 {{ getHeight() }}
               </p>
             </div>
 
-            <div
-              class="rounded-xl bg-base-200/60 px-3 py-2.5 text-center @sm:rounded-2xl @sm:px-4 @sm:py-3"
-            >
-              <p
-                class="text-[9px] font-extrabold uppercase tracking-wider text-base-content/40 @sm:text-[10px]"
-              >
+            <!-- Weight -->
+            <div class="rounded-2xl bg-base-50 border border-base-200 px-4 py-3 text-center">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-gray-600">
                 Weight
               </p>
-              <p class="mt-0.5 text-lg font-extrabold text-gray-800 @sm:mt-1 @sm:text-xl">
+              <p class="mt-2 text-lg font-extrabold text-gray-800">
                 {{ getWeight() }}
               </p>
             </div>
 
-            <div
-              class="col-span-2 rounded-xl bg-base-200/60 px-3 py-2.5 text-center @md:col-span-2 @lg:col-span-2 @sm:rounded-2xl @sm:px-4 @sm:py-3 @xl:col-span-2"
-            >
-              <p
-                class="text-[9px] font-extrabold uppercase tracking-wider text-base-content/40 @sm:text-[10px]"
-              >
+            <!-- Weaknesses -->
+            <div class="col-span-2 rounded-2xl bg-base-50 border border-base-200 px-4 py-3">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-gray-600">
                 Weaknesses
               </p>
-              <div class="mt-1.5 flex flex-wrap justify-center gap-1.5 @sm:mt-2">
+              <div class="mt-3 flex flex-wrap justify-center gap-2">
                 @for (weakness of getWeaknesses(); track weakness.type) {
                   <span
-                    class="relative flex h-7 w-7 items-center justify-center rounded-full text-[7px] font-bold uppercase text-white @sm:h-8 @sm:w-8 @sm:text-[8px]"
+                    class="relative flex h-8 w-8 items-center justify-center rounded-full text-[7px] font-bold text-white"
                     [ngClass]="getTypeClass(weakness.type)"
                     [title]="weakness.type"
                   >
                     {{ weakness.type.slice(0, 3) }}
                     <span
-                      class="absolute -bottom-1 -right-1 rounded-full bg-gray-800 px-0.5 text-[6px] font-bold text-white @sm:px-1 @sm:text-[7px]"
+                      class="absolute -bottom-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-gray-800 text-[10px] font-bold text-white"
                     >
                       {{ weakness.multiplier }}x
                     </span>
@@ -189,65 +192,48 @@
               </div>
             </div>
 
-            <div
-              class="col-span-2 rounded-xl bg-base-200/60 px-3 py-2.5 text-center @md:col-span-2 @lg:col-span-2 @sm:rounded-2xl @sm:px-4 @sm:py-3 @xl:col-span-2"
-            >
-              <p
-                class="text-[9px] font-extrabold uppercase tracking-wider text-base-content/40 @sm:text-[10px]"
-              >
+            <!-- Base Exp -->
+            <div class="col-span-2 rounded-2xl bg-base-50 border border-base-200 px-4 py-3 text-center">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-gray-600">
                 Base Exp
               </p>
-              <p class="mt-0.5 text-lg font-extrabold text-gray-800 @sm:mt-1 @sm:text-xl">
-                <!-- {{ pokemon.base_experience }} -->
+              <p class="mt-2 text-lg font-extrabold text-gray-800">
+                {{ pokemon.base_experience }}
               </p>
             </div>
           </div>
         </section>
 
         <!-- Stats -->
-        <section class="border-t border-base-200 px-4 py-4 @sm:px-6 @sm:py-5">
-          <h3
-            class="text-[10px] font-extrabold uppercase tracking-widest text-gray-800 @sm:text-xs"
-          >
+        <section class="border-t border-base-200 px-5 py-4">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-gray-700">
             Stats
           </h3>
 
-          <div
-            class="mt-3 grid grid-cols-4 place-items-center gap-x-1 gap-y-3 @sm:mt-4 @sm:gap-x-2 @md:grid-cols-7 @md:gap-1 @lg:flex @lg:items-end @lg:justify-between"
-          >
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
             @for (stat of getDisplayStats(); track stat.label) {
               <div class="flex flex-col items-center">
-                @if (stat.large) {
-                  <div
-                    class="flex h-12 w-12 flex-col items-center justify-center rounded-full text-[9px] font-bold leading-tight text-white @sm:h-14 @sm:w-14 @sm:text-[10px]"
-                    [ngClass]="stat.color"
-                  >
-                    <span>{{ stat.label }}</span>
-                    <span class="text-sm @sm:text-base">{{ stat.value }}</span>
-                  </div>
-                } @else {
-                  <div
-                    class="flex h-10 w-10 flex-col items-center justify-center rounded-full text-[8px] font-bold leading-tight text-white @sm:h-12 @sm:w-12 @sm:text-[9px]"
-                    [ngClass]="stat.color"
-                  >
-                    <span>{{ stat.label }}</span>
-                    <span class="text-xs @sm:text-sm">{{ stat.value }}</span>
-                  </div>
-                }
+                <div
+                  class="flex h-11 w-11 flex-col items-center justify-center rounded-full text-white font-bold"
+                  [ngClass]="stat.color"
+                >
+                  <span class="text-[10px]">{{ stat.label }}</span>
+                  <span class="text-xs">{{ stat.value }}</span>
+                </div>
               </div>
             }
           </div>
         </section>
 
-        <!-- Footer navigation -->
+        <!-- Evolution/Navigation -->
         @if (getPreviousPokemon() || getNextPokemon()) {
           <div
-            class="flex items-stretch border-t border-base-200 bg-base-200/50 text-xs font-semibold text-gray-700 @sm:text-sm"
+            class="border-t border-base-200 px-5 py-3 flex items-center justify-between text-xs font-semibold text-gray-700 gap-2"
           >
             @if (getPreviousPokemon(); as prev) {
               <button
                 type="button"
-                class="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-2.5 transition-colors hover:bg-base-200 @sm:gap-2 @sm:px-4 @sm:py-3"
+                class="flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-base-100 transition-colors"
                 (click)="navigateTo(prev.name)"
               >
                 <svg
@@ -256,11 +242,10 @@
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  class="h-4 w-4 shrink-0"
+                  class="h-3 w-3 shrink-0"
                 >
                   <path d="m15 18-6-6 6-6" />
                 </svg>
-
                 <img
                   [src]="
                     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
@@ -268,31 +253,28 @@
                     '.png'
                   "
                   [alt]="prev.name"
-                  class="h-7 w-7 shrink-0 object-contain @sm:h-8 @sm:w-8"
+                  class="h-6 w-6 object-contain"
                 />
-
-                <span class="hidden min-w-0 truncate capitalize min-[400px]:inline">
+                <span class="text-[10px] capitalize">
                   {{ formatName(prev.name) }}
-                  <span class="text-base-content/40"> #{{ getPokemonIdFromUrl(prev.url) }} </span>
                 </span>
               </button>
             } @else {
-              <div class="flex-1"></div>
+              <div></div>
             }
 
-            <div class="w-px self-stretch bg-base-300"></div>
+            <!-- Evolution text in center -->
+            <span class="text-[9px] text-base-content/50">Lvl 18</span>
 
             @if (getNextPokemon(); as next) {
               <button
                 type="button"
-                class="flex min-w-0 flex-1 items-center justify-end gap-1.5 px-2 py-2.5 transition-colors hover:bg-base-200 @sm:gap-2 @sm:px-4 @sm:py-3"
+                class="flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-base-100 transition-colors"
                 (click)="navigateTo(next.name)"
               >
-                <span class="hidden min-w-0 truncate text-right capitalize min-[400px]:inline">
-                  <span class="text-base-content/40"> #{{ getPokemonIdFromUrl(next.url) }} </span>
+                <span class="text-[10px] capitalize">
                   {{ formatName(next.name) }}
                 </span>
-
                 <img
                   [src]="
                     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
@@ -300,22 +282,21 @@
                     '.png'
                   "
                   [alt]="next.name"
-                  class="h-7 w-7 shrink-0 object-contain @sm:h-8 @sm:w-8"
+                  class="h-6 w-6 object-contain"
                 />
-
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  class="h-4 w-4 shrink-0"
+                  class="h-3 w-3 shrink-0"
                 >
                   <path d="m9 18 6-6-6-6" />
                 </svg>
               </button>
             } @else {
-              <div class="flex-1"></div>
+              <div></div>
             }
           </div>
         }
