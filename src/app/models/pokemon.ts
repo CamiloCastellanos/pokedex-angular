@@ -12,6 +12,9 @@ export class Pokemon {
   // Peso del Pokémon en hectogramos (hg). Dividir por 10 para obtener kg.
   weight: number = 0;
 
+  // Experiencia base otorgada al derrotarlo
+  base_experience: number = 0;
+
   // Estadísticas base del Pokémon (HP, ataque, defensa, etc.)
   stats: StatEntry[] = [];
 
