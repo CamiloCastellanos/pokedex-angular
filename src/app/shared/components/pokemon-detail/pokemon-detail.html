@@ -35,13 +35,13 @@
   }
 
   <div
-    class="card w-full overflow-hidden rounded-3xl bg-white shadow-md border border-base-200 @sm:rounded-3xl lg:min-h-[calc(100vh-8rem)]"
+    class="card w-full rounded-3xl bg-white shadow-md border border-base-200 @sm:rounded-3xl lg:min-h-[calc(100vh-8rem)]"
     [class.max-w-lg]="isMobileDetailVisible"
   >
-    <div class="card-body gap-0 p-0">
+    <div class="card-body gap-0 p-0 overflow-visible">
       @if (pokemon) {
         <!-- Header con imagen de fondo gradiente -->
-        <div class="relative pb-12 pt-6 text-center bg-gradient-to-b from-blue-50 to-white">
+        <div class="relative pb-12 pt-6 text-center bg-gradient-to-b from-blue-50 to-white overflow-visible">
           <!-- Género -->
           @if (hasFemaleSprite()) {
             <div class="absolute right-4 top-4 flex gap-2">
@@ -60,11 +60,11 @@
             </div>
           }
 
-          <!-- Imagen del Pokémon -->
+          <!-- Imagen del Pokémon (sobresale hacia arriba) -->
           <img
             [src]="getSpriteUrl()"
             [alt]="pokemon.name"
-            class="mx-auto h-40 w-40 object-contain drop-shadow-lg"
+            class="relative -top-16 mx-auto h-48 w-48 object-contain drop-shadow-lg"
           />
 
           <!-- Número -->
@@ -227,78 +227,107 @@
 
         <!-- Evolution/Navigation -->
         @if (getPreviousPokemon() || getNextPokemon()) {
-          <div
-            class="border-t border-base-200 px-5 py-3 flex items-center justify-between text-xs font-semibold text-gray-700 gap-2"
-          >
-            @if (getPreviousPokemon(); as prev) {
-              <button
-                type="button"
-                class="flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-base-100 transition-colors"
-                (click)="navigateTo(prev.name)"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  class="h-3 w-3 shrink-0"
+          <section class="border-t border-base-200 px-5 py-4">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-gray-700 mb-3">
+              Evolution
+            </h3>
+            <div
+              class="flex items-center justify-center gap-2"
+            >
+              @if (getPreviousPokemon(); as prev) {
+                <button
+                  type="button"
+                  class="flex flex-col items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-base-100 transition-colors"
+                  (click)="navigateTo(prev.name)"
                 >
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-                <img
-                  [src]="
-                    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
-                    getPokemonIdFromUrl(prev.url) +
-                    '.png'
-                  "
-                  [alt]="prev.name"
-                  class="h-6 w-6 object-contain"
-                />
-                <span class="text-[10px] capitalize">
-                  {{ formatName(prev.name) }}
-                </span>
-              </button>
-            } @else {
-              <div></div>
-            }
+                  <img
+                    [src]="
+                      'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
+                      getPokemonIdFromUrl(prev.url) +
+                      '.png'
+                    "
+                    [alt]="prev.name"
+                    class="h-12 w-12 object-contain"
+                  />
+                  <span class="text-[10px] capitalize font-semibold">
+                    {{ formatName(prev.name) }}
+                  </span>
+                  <span class="text-[8px] text-base-content/50">
+                    #{{ getPokemonIdFromUrl(prev.url) }}
+                  </span>
+                </button>
+              }
 
-            <!-- Evolution text in center -->
-            <span class="text-[9px] text-base-content/50">Lvl 18</span>
-
-            @if (getNextPokemon(); as next) {
-              <button
-                type="button"
-                class="flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-base-100 transition-colors"
-                (click)="navigateTo(next.name)"
-              >
-                <span class="text-[10px] capitalize">
-                  {{ formatName(next.name) }}
-                </span>
-                <img
-                  [src]="
-                    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
-                    getPokemonIdFromUrl(next.url) +
-                    '.png'
-                  "
-                  [alt]="next.name"
-                  class="h-6 w-6 object-contain"
-                />
+              <!-- Arrow and level -->
+              <div class="flex flex-col items-center gap-1">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
-                  class="h-3 w-3 shrink-0"
+                  class="h-4 w-4 text-base-content/50"
                 >
                   <path d="m9 18 6-6-6-6" />
                 </svg>
-              </button>
-            } @else {
-              <div></div>
-            }
-          </div>
+                <span class="text-[8px] text-base-content/40">Lvl 18</span>
+              </div>
+
+              <!-- Current Pokemon -->
+              <div class="flex flex-col items-center gap-1.5 px-2 py-1 rounded-lg bg-blue-50 border border-blue-200">
+                <img
+                  [src]="getSpriteUrl()"
+                  [alt]="pokemon.name"
+                  class="h-12 w-12 object-contain"
+                />
+                <span class="text-[10px] capitalize font-semibold text-blue-600">
+                  {{ formatName(pokemon.name) }}
+                </span>
+                <span class="text-[8px] text-blue-500">
+                  #{{ pokemon.id | number: '3.0-0' }}
+                </span>
+              </div>
+
+              <!-- Arrow and level -->
+              <div class="flex flex-col items-center gap-1">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="h-4 w-4 text-base-content/50"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span class="text-[8px] text-base-content/40">Lvl 36</span>
+              </div>
+
+              @if (getNextPokemon(); as next) {
+                <button
+                  type="button"
+                  class="flex flex-col items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-base-100 transition-colors"
+                  (click)="navigateTo(next.name)"
+                >
+                  <img
+                    [src]="
+                      'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' +
+                      getPokemonIdFromUrl(next.url) +
+                      '.png'
+                    "
+                    [alt]="next.name"
+                    class="h-12 w-12 object-contain"
+                  />
+                  <span class="text-[10px] capitalize font-semibold">
+                    {{ formatName(next.name) }}
+                  </span>
+                  <span class="text-[8px] text-base-content/50">
+                    #{{ getPokemonIdFromUrl(next.url) }}
+                  </span>
+                </button>
+              }
+            </div>
+          </section>
         }
       } @else {
         <div
